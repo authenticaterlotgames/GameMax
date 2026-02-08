@@ -1,0 +1,644 @@
+<Window x:Class="GameDownloader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GameDownloader"
+        Title="FitGirl Repacks Launcher"
+        Height="800" Width="1400"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True"
+        Topmost="False"
+        Visibility="Visible">
+    
+    <Window.Resources>
+        <DropShadowEffect x:Key="WindowShadow" 
+                          BlurRadius="20" 
+                          ShadowDepth="0" 
+                          Color="Black" 
+                          Opacity="0.5"/>
+    </Window.Resources>
+
+    <Border Background="{StaticResource BackgroundBrush}"
+            Effect="{StaticResource WindowShadow}"
+            Opacity="1">
+        
+        <Grid MouseDown="Header_MouseDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Sidebar Navigation -->
+            <Border Grid.Column="0"
+                    Background="{StaticResource SidebarBrush}"
+                    BorderBrush="#DC143C"
+                    BorderThickness="0,0,2,0">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="#DC143C" Opacity="0.2" Direction="0"/>
+                </Border.Effect>
+                <StackPanel Margin="20,16">
+                    <!-- Logo -->
+                    <Image x:Name="LogoImage"
+                           Stretch="Uniform"
+                           MaxWidth="220"
+                           MaxHeight="100"
+                           Margin="0,0,0,12"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           Loaded="LogoImage_Loaded"/>
+                    
+                    <Button x:Name="LibraryButton"
+                            Content="Biblioteca"
+                            Background="Transparent"
+                            Foreground="{StaticResource PrimaryTextBrush}"
+                            BorderThickness="0"
+                            HorizontalAlignment="Left"
+                            HorizontalContentAlignment="Left"
+                            Padding="16,14"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            Margin="0,0,0,8"
+                            Click="LibraryButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="10"
+                                                    Padding="{TemplateBinding Padding}"
+                                                    BorderBrush="{StaticResource AccentBrush}"
+                                                    BorderThickness="0">
+                                                <ContentPresenter HorizontalAlignment="Left"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Trigger.EnterActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <ColorAnimation Storyboard.TargetName="border"
+                                                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                                                To="#1A1A1A" Duration="0:0:0.2"/>
+                                                                <DoubleAnimation Storyboard.TargetName="border"
+                                                                                 Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                                                 To="4" Duration="0:0:0.2">
+                                                                    <DoubleAnimation.EasingFunction>
+                                                                        <CubicEase EasingMode="EaseOut"/>
+                                                                    </DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </Trigger.EnterActions>
+                                                    <Trigger.ExitActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <ColorAnimation Storyboard.TargetName="border"
+                                                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                                                To="Transparent" Duration="0:0:0.2"/>
+                                                                <DoubleAnimation Storyboard.TargetName="border"
+                                                                                 Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                                                 To="0" Duration="0:0:0.2"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </Trigger.ExitActions>
+                                                    <Setter TargetName="border" Property="BorderThickness" Value="2,0,0,0"/>
+                                                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <TranslateTransform X="0" Y="0"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    
+                    <Button x:Name="BackButton"
+                            Content="← Voltar"
+                            Background="Transparent"
+                            Foreground="{StaticResource SecondaryTextBrush}"
+                            BorderThickness="0"
+                            HorizontalAlignment="Left"
+                            HorizontalContentAlignment="Left"
+                            Padding="16,12"
+                            FontSize="14"
+                            Cursor="Hand"
+                            Click="BackButton_Click"
+                            Visibility="Collapsed">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="8"
+                                                    Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Left"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#1A1A1A"/>
+                                                    <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Border>
+            
+            <!-- Main Content Area -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Window Controls - Top Right (acima de tudo) -->
+                <StackPanel Orientation="Horizontal" 
+                           HorizontalAlignment="Right" 
+                           VerticalAlignment="Top"
+                           Margin="0,12,12,0"
+                           Panel.ZIndex="1000">
+                    <Button x:Name="MinimizeButtonMain"
+                           Content="−"
+                           Width="44"
+                           Height="36"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Background="Transparent"
+                           Foreground="#EAEAEA"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           Click="MinimizeButton_Click"
+                           Margin="0,0,8,0">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="6">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#1A1A1A"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button x:Name="CloseButtonMain"
+                           Content="×"
+                           Width="44"
+                           Height="36"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Background="Transparent"
+                           Foreground="#EAEAEA"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           Click="CloseButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="6">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#DC143C"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+                
+                <!-- Loading Indicator -->
+                <Border x:Name="LoadingIndicator"
+                        Background="{StaticResource BackgroundBrush}"
+                        Visibility="Visible">
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                        <!-- Animated Spinner -->
+                        <Grid Width="64" Height="64" 
+                              HorizontalAlignment="Center"
+                              Margin="0,0,0,24">
+                            <Ellipse x:Name="LoadingSpinnerOuter"
+                                     Width="64" Height="64"
+                                     Stroke="{StaticResource AccentBrush}"
+                                     StrokeThickness="4"
+                                     StrokeDashArray="20 40"
+                                     Opacity="0.6">
+                                <Ellipse.RenderTransform>
+                                    <RotateTransform x:Name="LoadingSpinnerTransform" CenterX="32" CenterY="32"/>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                            <Ellipse Width="48" Height="48"
+                                     Stroke="{StaticResource AccentHoverBrush}"
+                                     StrokeThickness="3"
+                                     StrokeDashArray="15 30"
+                                     Margin="8"
+                                     Opacity="0.8">
+                                <Ellipse.RenderTransform>
+                                    <RotateTransform x:Name="LoadingSpinnerInner" CenterX="24" CenterY="24">
+                                        <RotateTransform.Angle>180</RotateTransform.Angle>
+                                    </RotateTransform>
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                        <TextBlock Text="Carregando biblioteca de jogos..."
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   Margin="0,0,0,12"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="LoadingProgress"
+                                   Text="Aguarde..."
+                                   FontSize="15"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   HorizontalAlignment="Center"
+                                   Opacity="0.8"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Home View -->
+                <ScrollViewer x:Name="HomeView"
+                              Visibility="Visible"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Banner Home -->
+                        <Grid Height="400">
+                            <Image x:Name="HomeBannerImage"
+                                   Stretch="UniformToFill"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   Loaded="HomeBannerImage_Loaded"/>
+                            <!-- Overlay Gradiente -->
+                            <Border VerticalAlignment="Bottom"
+                                    Height="150"
+                                    Opacity="0.9">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="Transparent" Offset="0"/>
+                                        <GradientStop Color="#CC0A0A0A" Offset="0.5"/>
+                                        <GradientStop Color="#E60A0A0A" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <!-- Efeito de brilho sutil -->
+                            <Border Background="#10DC143C" Opacity="0.3"/>
+                        </Grid>
+                        
+                        <!-- Texto explicativo -->
+                        <Border Style="{StaticResource CardStyle}" 
+                                Margin="48,32,48,48"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform ScaleX="1" ScaleY="1"/>
+                            </Border.RenderTransform>
+                            <StackPanel>
+                                <TextBlock Text="O que é o GameMax?"
+                                           FontSize="32"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           Margin="0,0,0,28"
+                                           TextWrapping="Wrap">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect BlurRadius="8" ShadowDepth="0" Color="#DC143C" Opacity="0.3"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                                
+                                <TextBlock FontSize="17"
+                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           LineHeight="32"
+                                           TextWrapping="Wrap">
+                                    <Run Text="Seja você rico ou pobre, o GameMax é para todos! Vivemos em um mundo sujo, sustentado pela indústria de impostos abusivos. Isso, claro, nos afeta ainda mais aqui no Brasil. Você provavelmente já conhece o "/>
+                                    <Run Text='"Hydra Launcher"' FontStyle="Italic"/>
+                                    <Run Text=" ou o "/>
+                                    <Run Text='"Steam Verde"' FontStyle="Italic"/>
+                                    <Run Text="."/>
+                                    <LineBreak/>
+                                    <LineBreak/>
+                                    <Run Text="Nem todos os jogos vindos desses "/>
+                                    <Run Text='"serviços"' FontStyle="Italic"/>
+                                    <Run Text=" são de fontes confiáveis, mas aqui você pode confiar. Baseado na simplicidade, eu mostro que nem tudo que é simples é sinônimo de porcaria. Aqui a interface é simples e intuitiva para você, jogador, que só quer chegar do trabalho, baixar aquele jogo maroto e se divertir — ou para você que simplesmente não tem muito "/>
+                                    <Run Text='"money"' FontStyle="Italic"/>
+                                    <Run Text=" sobrando este mês para comprar aquele jogo tão esperado."/>
+                                    <LineBreak/>
+                                    <LineBreak/>
+                                    <Run Text="O GameMax é leve, super intuitivo e simples. Usando o serviço P2P, o GameMax é um cliente de jogos que baixa todo o acervo do FitGirl Repacks dentro do seu próprio banco de dados SQL, na máquina do usuário. Garantindo estabilidade para todos!"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+                
+                <!-- Library View -->
+                <local:GameLibraryView x:Name="LibraryView"
+                                       Visibility="Collapsed"
+                                       GameSelected="LibraryView_GameSelected"/>
+                
+                <!-- Game Details View -->
+                <Grid x:Name="GameDetailsView" 
+                      Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="320"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+            <!-- Header / Banner -->
+            <Grid Grid.Row="0" 
+                  MouseDown="Header_MouseDown">
+                <Image x:Name="BannerImage" 
+                       Stretch="UniformToFill" 
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                
+                <!-- Gradiente escuro estilo Netflix para melhorar legibilidade -->
+                <Border VerticalAlignment="Bottom"
+                        Height="200"
+                        Opacity="0.95">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="Transparent" Offset="0"/>
+                            <GradientStop Color="#99000000" Offset="0.3"/>
+                            <GradientStop Color="#D9000000" Offset="0.6"/>
+                            <GradientStop Color="#F2000000" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <!-- Window Controls -->
+                <StackPanel Orientation="Horizontal" 
+                           HorizontalAlignment="Right" 
+                           VerticalAlignment="Top"
+                           Margin="0,12,12,0">
+                    <Button x:Name="MinimizeButton"
+                           Content="−"
+                           Width="44"
+                           Height="36"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Background="Transparent"
+                           Foreground="#EAEAEA"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           Click="MinimizeButton_Click"
+                           Margin="0,0,8,0">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="6">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#1A1A1A"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button x:Name="CloseButton"
+                           Content="×"
+                           Width="44"
+                           Height="36"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Background="Transparent"
+                           Foreground="#EAEAEA"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           Click="CloseButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border"
+                                                    Background="{TemplateBinding Background}"
+                                                    CornerRadius="6">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#DC143C"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+
+                <Grid VerticalAlignment="Bottom" Margin="48,0,48,40">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="GameTitle"
+                               Grid.Row="0"
+                               Text="HONEY SELECT 2: LIBIDO"
+                               FontSize="42"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               Margin="0,0,0,12"
+                               TextWrapping="Wrap">
+                        <TextBlock.Effect>
+                            <DropShadowEffect BlurRadius="12" ShadowDepth="2" Color="Black" Opacity="0.8"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+
+                    <TextBlock x:Name="GameSubtitle"
+                               Grid.Row="1"
+                               Text="Simulation • Adult • Visual Novel"
+                               FontSize="16"
+                               FontWeight="Medium"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               Opacity="0.95">
+                        <TextBlock.Effect>
+                            <DropShadowEffect BlurRadius="8" ShadowDepth="1" Color="Black" Opacity="0.6"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </Grid>
+            </Grid>
+
+            <!-- Download Button -->
+            <Button x:Name="DownloadButton"
+                    Grid.Row="1"
+                    Margin="48,20,48,0"
+                    Click="DownloadButton_Click"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="0"
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Loaded="DownloadButton_Loaded">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="Transparent"
+                                            Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <Image x:Name="DownloadButtonImage"
+                       Stretch="Uniform"
+                       MaxWidth="320"
+                       MaxHeight="79"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Button>
+
+            <!-- Content Area with Scroll -->
+            <ScrollViewer Grid.Row="2" 
+                          Margin="48,20,48,32"
+                          VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- File Size Card -->
+                    <Border Style="{StaticResource CardStyle}"
+                            RenderTransformOrigin="0.5,0.5"
+                            Margin="0,0,0,24"
+                            x:Name="FileSizeCard"
+                            Visibility="Collapsed">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Border.RenderTransform>
+                        <StackPanel>
+                            <TextBlock Text="Tamanho do Arquivo"
+                                       FontSize="26"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       Margin="0,0,0,16">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect BlurRadius="6" ShadowDepth="0" Color="#DC143C" Opacity="0.2"/>
+                                </TextBlock.Effect>
+                            </TextBlock>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="💾"
+                                           FontSize="36"
+                                           Margin="0,0,20,0"
+                                           VerticalAlignment="Center"
+                                           Opacity="0.8"/>
+                                <TextBlock x:Name="GameSizeText"
+                                           Text="Carregando..."
+                                           FontSize="28"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           VerticalAlignment="Center">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect BlurRadius="8" ShadowDepth="2" Color="Black" Opacity="0.4"/>
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- System Requirements Card -->
+                    <Border Style="{StaticResource CardStyle}"
+                            RenderTransformOrigin="0.5,0.5"
+                            Margin="0,0,0,24">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Border.RenderTransform>
+                        <StackPanel>
+                            <TextBlock Text="System Requirements"
+                                       FontSize="26"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}"
+                                       Margin="0,0,0,20">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect BlurRadius="6" ShadowDepth="0" Color="#DC143C" Opacity="0.2"/>
+                                </TextBlock.Effect>
+                            </TextBlock>
+
+                            <ItemsControl x:Name="RequirementsList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,16"
+                                                Padding="12"
+                                                Background="#0F0F0F"
+                                                CornerRadius="8"
+                                                BorderBrush="{StaticResource BorderBrush}"
+                                                BorderThickness="1">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Icon}" 
+                                                           FontSize="22" 
+                                                           Margin="0,0,16,0"
+                                                           VerticalAlignment="Center"
+                                                           Foreground="{StaticResource AccentBrush}"
+                                                           Opacity="0.9"/>
+                                                <TextBlock Text="{Binding Text}" 
+                                                           FontSize="16"
+                                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                                           TextWrapping="Wrap"
+                                                           VerticalAlignment="Center"
+                                                           LineHeight="26"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

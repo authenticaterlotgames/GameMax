@@ -1,0 +1,26 @@
+<Window x:Class="GameDownloader.SplashScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Splash Screen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False"
+        Topmost="True"
+        IsEnabled="True"
+        Focusable="True">
+    <!-- Banner centralizado (sem overlay fullscreen) -->
+    <Border x:Name="BannerContainer"
+            Background="#000000"
+            CornerRadius="0">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="30" ShadowDepth="0" Color="Black" Opacity="0.8"/>
+        </Border.Effect>
+        <Image x:Name="BannerImage"
+               Stretch="Uniform"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Loaded="BannerImage_Loaded"/>
+    </Border>
+</Window>
